@@ -1,48 +1,15 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TES NOTIFIKASI</title>
-<style>
-body {
-  font-family: Arial, sans-serif;
-  padding: 25px;
-  background: #f2f2f2;
-}
-button {
-  padding: 14px 20px;
-  font-size: 17px;
-  border: none;
-  border-radius: 8px;
-  background: #1769e0;
-  color: white;
-}
-#pesan {
-  margin-top: 25px;
-  padding: 20px;
-  background: white;
-  border-radius: 10px;
-  font-size: 20px;
-}
-</style>
-</head>
-<body>
-
-<h2>TES NOTIFIKASI</h2>
-
-<button onclick="tampilPesan()">
-Tampilkan Pesan
-</button>
-
-<div id="pesan"></div>
+<h1>WARNINGG-</h1>
+<p>Klik tombol dibawah untuk lanjut</p>
+<button onclick="mintaIzin()">KLIK UNTUK IZINKAN</button>
 
 <script>
-function tampilPesan() {
-  document.getElementById("pesan").innerHTML =
-    "Halo! Ada pesan baru untuk Anda.";
+function mintaIzin() {
+  Notification.requestPermission().then(function(izin) {
+    if (izin === "granted") {
+      alert("Makasih udah izinin!");
+    } else {
+      alert("Kamu tolak ya, yaudah");
+    }
+  });
 }
 </script>
-
-</body>
-</html>
