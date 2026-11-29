@@ -1,15 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WARNINGG-</title>
+<style>
+body{font-family:sans-serif;text-align:center;padding-top:100px;background:#111;color:white}
+button{padding:15px 25px;font-size:18px;background:#ffcc00;border:none;border-radius:10px;font-weight:bold}
+</style>
+</head>
+<body>
 <h1>WARNINGG-</h1>
 <p>Klik tombol dibawah untuk lanjut</p>
+<br>
 <button onclick="mintaIzin()">KLIK UNTUK IZINKAN</button>
-
+<p id="status"></p>
 <script>
-function mintaIzin() {
-  Notification.requestPermission().then(function(izin) {
-    if (izin === "granted") {
-      alert("Makasih udah izinin!");
-    } else {
-      alert("Kamu tolak ya, yaudah");
+function mintaIzin(){
+  Notification.requestPermission().then(function(hasil){
+    document.getElementById('status').innerText = 'Hasil: ' + hasil;
+    if(hasil === 'granted'){
+      new Notification('Berhasil!', {body: 'Notifikasi sudah aktif'});
     }
   });
 }
 </script>
+</body>
+</html>
